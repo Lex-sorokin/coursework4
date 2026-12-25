@@ -1,0 +1,60 @@
+{% extends 'mailing/base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Статистика сервиса рассылок</h1>
+<div class="row text-center">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Всего рассылок</h5>
+                <p class="display-4 fw-bold">{{ total_mailings }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm border-success">
+            <div class="card-body">
+                <h5 class="card-title text-success">Активных рассылок</h5>
+                <p class="display-4 fw-bold text-success">{{ active_mailings }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Уникальных получателей</h5>
+                <p class="display-4 fw-bold">{{ unique_clients }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% if user.is_authenticated %}
+<h2 class="mt-5 mb-3">Ваша личная статистика</h2>
+<div class="row text-center">
+    <div class="col-md-4 mb-3">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h6>Успешных попыток</h6>
+                <p class="h2 text-success">{{ user_success_attempts }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h6>Неуспешных попыток</h6>
+                <p class="h2 text-danger">{{ user_failed_attempts }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h6>Отправлено сообщений</h6>
+                <p class="h2 text-primary">{{ user_sent_messages }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

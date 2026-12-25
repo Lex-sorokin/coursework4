@@ -1,0 +1,25 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<h2 class="mb-3">Лог попыток рассылок</h2>
+<table class="table table-bordered">
+    <thead><tr><th>Дата и время</th><th>Рассылка</th><th>Статус</th><th>Ответ сервера</th></tr></thead>
+    <tbody>
+    {% for attempt in object_list %}
+        <tr>
+            <td>{{ attempt.attempt_time|date:"d.m.Y H:i:s" }}</td>
+            <td><a href="{% url 'mailing:mailing_detail' attempt.mailing.pk %}">Рассылка #{{ attempt.mailing.id }}</a></td>
+            <td>
+                {% if attempt.status == 'Успешно' %}
+                    <span class="badge bg-success">{{ attempt.status }}</span>
+                {% else %}
+                    <span class="badge bg-danger">{{ attempt.status }}</span>
+                {% endif %}
+            </td>
+            <td>{{ attempt.server_response }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="4" class="text-center">Попыток отправки еще не было</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

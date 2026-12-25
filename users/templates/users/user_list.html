@@ -1,0 +1,28 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<h2 class="mb-3">Пользователи сервиса</h2>
+<table class="table table-striped">
+    <thead><tr><th>Email</th><th>Статус</th><th>Действие</th></tr></thead>
+    <tbody>
+    {% for u in object_list %}
+        <tr>
+            <td>{{ u.email }}</td>
+            <td>
+                {% if u.is_active %}<span class="badge bg-success">Активен</span>
+                {% else %}<span class="badge bg-danger">Заблокирован</span>{% endif %}
+            </td>
+            <td>
+                {% if not u.is_superuser %}
+                <form action="{% url 'users:toggle_block' u.pk %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm {% if u.is_active %}btn-danger{% else %}btn-success{% endif %}">
+                        {% if u.is_active %}Заблокировать{% else %}Разблокировать{% endif %}
+                    </button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
